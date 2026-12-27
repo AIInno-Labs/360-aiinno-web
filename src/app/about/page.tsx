@@ -155,7 +155,7 @@ export default function AboutPage() {
           <p className="max-w-[40rem] text-[18px] leading-[30px] text-fg2">
             Our team works from Bengaluru, India, and the place can be anywhere. We have built tours for 10+ clients,
             most of them in Italy, and we are now expanding in India. Our live tours include a clifftop venue and a
-            church in southern Italy and a residential estate in Miami. Tell us where your place is, and we will tell
+            church in southern Italy, a convention centre in Kerala and a residential estate in Miami. Tell us where your place is, and we will tell
             you how we would cover it: a shoot on site, or an explorer built from your photos, renders and plans.
           </p>
         </Container>

@@ -25,6 +25,8 @@ export interface Project {
   links: { label: string; href: string }[];
   /** The live experience shown in the in-page player. */
   embed: string;
+  /** When a project has several tours, the player offers each one. The first is `embed`. */
+  tours?: { label: string; src: string }[];
   credit?: string;
   /** A wider image for the case study header when it differs from the 4:3 card cover. */
   heroImage?: string;
@@ -32,7 +34,84 @@ export interface Project {
   takeaway: { sector: string; body: string };
 }
 
+/** The Vismaya tours, served by GitHub Pages from AIInno-Labs/vismaya-360-tours. */
+const vismaya = (tour: string) => `https://aiinno-labs.github.io/vismaya-360-tours/${tour}/index.html`;
+
 export const PROJECTS: Project[] = [
+  {
+    slug: "vismaya-convention-centre",
+    name: "Vismaya Convention Centre",
+    place: "Kundara, Kollam, Kerala, India",
+    kind: "Convention centre",
+    summary: "A wedding and convention venue in Kerala, walkable from the gate to the wedding stage",
+    brief:
+      "A convention centre in South Kerala for weddings, Sadhya receptions and corporate events, with a 3,000-guest main hall, a dining hall, a multipurpose hall and parking for 2,000 cars. Families want to see the stage, the dining hall and the way in before they book, so each space has its own tour and one walkthrough joins them all.",
+    cover: "/images/vismaya-front.webp",
+    heroImage: "/images/vismaya-hero.webp",
+    coverAlt: "The white front of Vismaya Convention Centre from above, with its name on the facade and the covered drop-off below",
+    facts: [
+      { label: "Tours", value: "6" },
+      { label: "Places in the walkthrough", value: "55" },
+      { label: "Main hall", value: "3,000 guests" },
+      { label: "Runs on", value: "Their website" },
+    ],
+    built: [
+      {
+        title: "A tour for each space",
+        body: "The main stage hall, the dining and banquet hall, the multipurpose hall, the parking grounds and the exterior each open as their own tour, so a family can go straight to the space they are asking about.",
+      },
+      {
+        title: "The whole campus in one walk",
+        body: "A 55-place walkthrough follows the way a guest arrives: the entrance and drop-off, the lobby, the lifts and stairs, the decorated path and the main wedding hall.",
+      },
+      {
+        title: "A menu by area",
+        body: "Thumbnails are grouped the way the building is laid out: outdoors, the ground and first floor paths, the dining hall, the multipurpose hall and the main wedding hall. Music plays only if the visitor turns it on.",
+      },
+      {
+        title: "Capacities where you stand",
+        body: "Info points inside the halls give the numbers families ask about, such as Sadhya seating for 1,500 in the main dining hall.",
+      },
+      {
+        title: "On the venue's own website",
+        body: "The tours open from the 360° page of the venue's site, next to the booking enquiry and WhatsApp buttons, with no outside platform or subscription.",
+      },
+    ],
+    gallery: [
+      {
+        src: "/images/vismaya-wedding-stage.webp",
+        alt: "The wedding stage: gold steps, a red floral backdrop, draped ceilings and crystal chandeliers",
+        caption: "The wedding stage in the main wedding hall",
+      },
+      {
+        src: "/images/vismaya-aerial.webp",
+        alt: "The convention centre from the air at dusk, among coconut palms, with water in the distance",
+        caption: "The campus from the air at dusk, from the exterior tour",
+      },
+      {
+        src: "/images/vismaya-multipurpose.webp",
+        alt: "A white sofa on a red carpet before a floral arch in the multipurpose hall",
+        caption: "The stage in the multipurpose hall",
+      },
+    ],
+    links: [
+      { label: "Open the walkthrough", href: vismaya("campus") },
+      { label: "See it on their website", href: "https://vismayaconventioncentre.com/360-virtual-tour/" },
+    ],
+    embed: vismaya("campus"),
+    tours: [
+      { label: "Full campus", src: vismaya("campus") },
+      { label: "Main stage hall", src: vismaya("main-hall") },
+      { label: "Dining hall", src: vismaya("banquet-hall") },
+      { label: "Multipurpose hall", src: vismaya("multipurpose-hall") },
+      { label: "Exterior", src: vismaya("exterior") },
+      { label: "Parking", src: vismaya("parking") },
+    ],
+    takeaway: {
+      sector: "For convention centres, wedding halls and auditoriums",
+      body: "Families book a wedding hall months ahead, often from another town or from abroad. Seeing the stage, the dining hall and the parking before the first visit answers the two things they ask first: will everyone fit, and how easy is the day for the guests.",
+    },
+  },
   {
     slug: "cala-dei-balcani",
     name: "Cala dei Balcani",

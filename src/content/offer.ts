@@ -266,6 +266,6 @@ export const FAQ = [
   },
   {
     q: "Where do you work?",
-    a: "Anywhere. Our team is based in Bengaluru (Bangalore), India, and our live tours are of places in Italy and the United States. Tell us where your place is and we will say how we would cover it.",
+    a: "Anywhere. Our team is based in Bengaluru (Bangalore), India, and our live tours are of places in Italy, India and the United States. Tell us where your place is and we will say how we would cover it.",
   },
 ];

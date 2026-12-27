@@ -12,7 +12,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 export const metadata: Metadata = pageMeta({
   title: "360° virtual tour examples and 3D explorers",
   description:
-    "Live 360° virtual tours and 3D property explorers by InnoAI Labs: a clifftop wedding venue and a baroque church in Italy, luxury residences in Miami.",
+    "Live 360° virtual tours and 3D property explorers by InnoAI Labs: a clifftop wedding venue and a baroque church in Italy, a convention centre in Kerala, luxury residences in Miami.",
   path: "/work",
   image: "/og/work.jpg",
   imageAlt: "Examples of 360° virtual tours by InnoAI Labs",

@@ -29,8 +29,8 @@ export const metadata: Metadata = pageMeta({
 /** Facts from the team: client count, where we work today and where we are growing. */
 const REACH = [
   { value: "10+", label: "clients we have built tours for" },
-  { value: "Italy", label: "where our live tours run today" },
-  { value: "India", label: "where we are expanding now" },
+  { value: "Italy", label: "where most of our tours are" },
+  { value: "India", label: "live in Kerala, expanding now" },
   { value: "Worldwide", label: "from our base in Bengaluru, India" },
 ];
 
@@ -99,7 +99,7 @@ export default function Home() {
             intro="Live tours and explorers we have built. Open one and walk through it, then ask us for examples close to your kind of place."
             action={<TextLink href="/work">All work</TextLink>}
           />
-          <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-10 grid gap-6 md:grid-cols-2">
             {PROJECTS.map((p, i) => (
               <ProjectCard key={p.slug} project={p} index={i} />
             ))}

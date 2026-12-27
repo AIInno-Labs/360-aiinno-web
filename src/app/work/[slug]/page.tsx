@@ -22,6 +22,7 @@ const SEO_TITLE: Record<string, string> = {
   "cala-dei-balcani": "Cala dei Balcani wedding venue 360° virtual tour",
   "chiesa-spirito-santo": "Chiesa dello Spirito Santo 360° church tour",
   "fisher-island": "Fisher Island mansions 3D property explorer",
+  "vismaya-convention-centre": "Vismaya Convention Centre, Kollam: 360° virtual tours",
 };
 
 export async function generateMetadata({ params }: PageProps<"/work/[slug]">): Promise<Metadata> {
@@ -135,7 +136,7 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
       <section>
         <Container className="pb-16 sm:pb-20">
           <h2 className="mb-6 text-[26px] text-fg">Walk through the tour</h2>
-          <TourEmbed src={p.embed} poster={p.cover} title={p.name} />
+          <TourEmbed src={p.embed} poster={p.cover} title={p.name} tours={p.tours} />
         </Container>
       </section>
 
