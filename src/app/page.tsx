@@ -59,8 +59,8 @@ export default function Home() {
             "A 360° virtual tour, the same place by day and evening, a 3D property explorer for developers, and how an enquiry from the tour reaches your team.",
           thumbnailUrl: `${SITE.url}/video/innoai-360-film-poster.webp`,
           contentUrl: `${SITE.url}/video/innoai-360-film.mp4`,
-          uploadDate: "2026-12-26",
-          duration: "PT1M23S",
+          uploadDate: "2027-01-02",
+          duration: "PT1M26S",
           inLanguage: "en",
           publisher: { "@id": ORG_ID },
         }}

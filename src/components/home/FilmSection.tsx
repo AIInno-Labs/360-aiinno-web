@@ -19,7 +19,7 @@ const CHAPTERS = [
   { t: 68, label: "How a project runs" },
   { t: 74.5, label: "Ask us for a quote" },
 ];
-const LENGTH = 83.1;
+const LENGTH = 85.7;
 
 const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 const chapterAt = (s: number) => CHAPTERS.reduce((acc, c, i) => (s >= c.t ? i : acc), 0);
