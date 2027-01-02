@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Mail, Menu, X } from "lucide-react";
+import { Mail, X } from "lucide-react";
 import { CONTACT, NAV } from "@/content/site";
 import { Logo } from "@/components/ui/Logo";
 import { buttonClass } from "@/components/ui/primitives";
@@ -88,13 +88,30 @@ export function Header() {
           </Link>
           <button
             type="button"
-            className="inline-flex h-10 items-center gap-2 rounded-[10px] border border-line-strong bg-card px-3 text-[14px] font-medium text-fg lg:hidden"
+            aria-label="Open menu"
+            className="group inline-flex h-11 w-11 items-center justify-center rounded-[10px] border border-line-strong bg-transparent text-fg transition-[border-color,transform] duration-200 ease-calm hover:border-fg active:scale-95 motion-reduce:transition-none lg:hidden"
             aria-expanded={open}
             aria-controls="mobile-menu"
             onClick={() => setOpen(true)}
           >
-            <Menu size={18} strokeWidth={1.8} aria-hidden="true" />
-            Menu
+            {/* Three equal lines; on hover the middle one eases shorter. Open: the lines fold into an X. */}
+            <span aria-hidden="true" className="relative flex h-[14px] w-[20px] flex-col items-end justify-between">
+              <span
+                className={`block h-[2px] w-full origin-center rounded-full bg-current transition-transform duration-300 ease-calm motion-reduce:transition-none ${
+                  open ? "translate-y-[6px] rotate-45" : ""
+                }`}
+              />
+              <span
+                className={`block h-[2px] rounded-full bg-current transition-[width,opacity] duration-300 ease-calm motion-reduce:transition-none ${
+                  open ? "w-full opacity-0" : "w-full group-hover:w-[60%]"
+                }`}
+              />
+              <span
+                className={`block h-[2px] origin-center rounded-full bg-current transition-[width,transform] duration-300 ease-calm motion-reduce:transition-none ${
+                  open ? "w-full -translate-y-[6px] -rotate-45" : "w-full"
+                }`}
+              />
+            </span>
           </button>
         </div>
       </div>
