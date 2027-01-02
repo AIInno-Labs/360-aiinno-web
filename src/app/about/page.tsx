@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { TEAM } from "@/content/team";
 import { SITE } from "@/content/site";
 import { ClosingCta, PageIntro } from "@/components/sections/shared";
@@ -7,6 +8,7 @@ import { Container, SchoolBadge, Tag, TextLink } from "@/components/ui/primitive
 import { Reveal } from "@/components/ui/Reveal";
 import { pageMeta, breadcrumbs } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { ContactLines } from "@/components/layout/ContactLines";
 
 export const metadata: Metadata = pageMeta({
   title: "About the team",
@@ -60,11 +62,23 @@ export default function AboutPage() {
             <Reveal key={m.name} className="mt-10 rounded-[20px] border border-line bg-card">
               <div className="grid gap-10 p-7 sm:p-10 md:grid-cols-2 md:gap-14 lg:p-12">
                 <div>
-                  <h3 className="text-[clamp(26px,2.6vw,34px)] text-fg">{m.name}</h3>
-                  <p className="mt-3 flex flex-wrap items-center gap-2.5 text-[16px] font-medium text-fg2">
-                    {m.role}
-                    <SchoolBadge school={m.school} className="text-[14px]" />
-                  </p>
+                  <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-6">
+                    <Image
+                      src={m.photo}
+                      alt={`${m.name}, ${m.role} at InnoAI Labs`}
+                      width={800}
+                      height={800}
+                      sizes="(min-width: 640px) 136px, 112px"
+                      className="h-28 w-28 shrink-0 rounded-[16px] border border-line bg-deep object-cover sm:h-[136px] sm:w-[136px]"
+                    />
+                    <div>
+                      <h3 className="text-[clamp(26px,2.6vw,34px)] text-fg">{m.name}</h3>
+                      <p className="mt-3 flex flex-wrap items-center gap-2.5 text-[16px] font-medium text-fg2">
+                        {m.role}
+                        <SchoolBadge school={m.school} className="text-[14px]" />
+                      </p>
+                    </div>
+                  </div>
                   <p className="mt-6 max-w-[34rem] text-[17px] leading-7 text-fg2">{m.note}</p>
                 </div>
                 <div className="flex flex-col md:border-l md:border-line md:pl-14">
@@ -97,6 +111,15 @@ export default function AboutPage() {
               </h2>
               <p className="mt-6 text-[22px] font-semibold">Antonio Cantoro</p>
               <p className="mt-1 text-[15px] text-page/65">Professional photographer, Supersano, Puglia, Italy</p>
+              <div className="relative mt-8 aspect-[4/5] w-full max-w-[300px] overflow-hidden rounded-[18px] bg-page/10">
+                <Image
+                  src="/team/antonio-cantoro.webp"
+                  alt="Antonio Cantoro, photographer"
+                  fill
+                  sizes="300px"
+                  className="object-cover"
+                />
+              </div>
             </div>
             <div>
               <p className="max-w-[40rem] text-[18px] leading-[30px] text-page/80">
@@ -151,6 +174,7 @@ export default function AboutPage() {
               <MapPin size={16} strokeWidth={1.8} aria-hidden="true" className="text-accent-ink" />
               {SITE.coordinates}
             </p>
+            <ContactLines className="mt-8" />
           </div>
           <p className="max-w-[40rem] text-[18px] leading-[30px] text-fg2">
             Our team works from Bengaluru, India, and the place can be anywhere. We have built tours for 10+ clients,

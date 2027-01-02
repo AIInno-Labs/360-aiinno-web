@@ -1,13 +1,11 @@
 import Link from "next/link";
-import { Mail, MapPin } from "lucide-react";
-import { CONTACT, NAV, SITE, SOCIAL } from "@/content/site";
+import { MapPin } from "lucide-react";
+import { NAV, SITE } from "@/content/site";
 import { PROJECTS } from "@/content/projects";
 import { SECTORS } from "@/content/offer";
 import { Container } from "@/components/ui/primitives";
 import { Logo } from "@/components/ui/Logo";
-
-const footerButton =
-  "inline-flex h-10 items-center gap-2.5 rounded-[10px] border border-line-strong bg-card px-4 font-medium text-fg transition-colors duration-200 hover:border-fg/40";
+import { ContactLines } from "@/components/layout/ContactLines";
 
 export function Footer() {
   return (
@@ -21,30 +19,11 @@ export function Footer() {
             <p className="mt-5 text-[15px] leading-6 text-fg2">
               360° virtual tours and 3D property explorers, built by software engineers in {SITE.city}.
             </p>
-            <ul className="mt-6 space-y-3 text-[15px]">
-              <li className="flex flex-wrap gap-2.5">
-                <a href={`mailto:${CONTACT.email}`} title={CONTACT.email} className={footerButton}>
-                  <Mail size={16} strokeWidth={1.8} className="text-fg2" aria-hidden="true" />
-                  Email us
-                </a>
-                <a
-                  href={SOCIAL.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="LinkedIn (opens in a new tab)"
-                  className={footerButton}
-                >
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" className="text-fg2" aria-hidden="true">
-                    <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z" />
-                  </svg>
-                  LinkedIn
-                </a>
-              </li>
-              <li className="inline-flex items-center gap-2.5 text-fg">
-                <MapPin size={16} strokeWidth={1.8} className="text-fg2" aria-hidden="true" />
-                {SITE.city}, {SITE.country}
-              </li>
-            </ul>
+            <ContactLines className="mt-6" />
+            <p className="mt-5 inline-flex items-center gap-2.5 text-[15px] text-fg">
+              <MapPin size={16} strokeWidth={1.8} className="text-fg2" aria-hidden="true" />
+              {SITE.city}, {SITE.country}
+            </p>
           </div>
 
           <div className="grid grid-cols-2 gap-10 sm:grid-cols-3">

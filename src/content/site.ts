@@ -33,10 +33,10 @@ export const SITE = {
 };
 
 export const CONTACT = {
-  email: "kumaravinash.job@gmail.com",
+  email: "business@aiinno.in",
   /** Set to an E.164 number without "+" (e.g. "919800000000") to show WhatsApp and call buttons. */
-  whatsappNumber: "919229529319" as string | null,
-  phoneDisplay: "+91 92295 29319" as string | null,
+  whatsappNumber: "919717899102" as string | null,
+  phoneDisplay: "+91 97178 99102" as string | null,
 };
 
 export const SOCIAL = {

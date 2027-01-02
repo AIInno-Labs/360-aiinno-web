@@ -8,5 +8,6 @@ export const TEAM = [
     background: ["eBay", "InMobi", "Deutsche Bank", "Google Summer of Code"],
     note: "Builds AI platforms and cloud backends at enterprise scale: computer vision, data pipelines and distributed systems.",
     link: "https://www.linkedin.com/in/avinash-kumar-5270a3212/",
+    photo: "/team/avinash.webp",
   },
 ];
